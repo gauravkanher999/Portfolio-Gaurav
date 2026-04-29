@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Tools Directory</title>
+  <style>
+    :root {
+      --primary-color: #4F46E5;
+      --bg-color: #F3F4F6;
+      --card-bg: #FFFFFF;
+      --text-main: #1F2937;
+      --text-muted: #6B7280;
+    }
+    
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 3rem 1rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      letter-spacing: -0.05em;
+    }
+
+    header p {
+      margin-top: 0.5rem;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    /* Search Bar Styles */
+    .search-container {
+      max-width: 600px;
+      margin: 2rem auto -1rem auto;
+      padding: 0 1.5rem;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 1rem 1.5rem;
+      font-size: 1rem;
+      border: 2px solid #E5E7EB;
+      border-radius: 50px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+
+    #searchInput:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .category-section {
+      margin-bottom: 3.5rem;
+    }
+
+    .category-title {
+      font-size: 1.75rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid #E5E7EB;
+      padding-bottom: 0.5rem;
+      color: var(--primary-color);
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #E5E7EB;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    .card h3 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.25rem;
+      color: var(--text-main);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      line-height: 1.6;
+      flex-grow: 1;
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .card a {
+      display: block;
+      background-color: var(--primary-color);
+      color: white;
+      text-decoration: none;
+      padding: 0.75rem 1.2rem;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: 500;
+      transition: background-color 0.2s;
+    }
+
+    .card a:hover {
+      background-color: #4338CA;
+    }
+
+    /* Utility class for JS filtering */
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>AI Tools Directory</h1>
+    <p>A curated list of the best artificial intelligence tools to boost your productivity.</p>
+  </header>
+
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Search for tools or keywords (e.g., 'resume', 'python')..." onkeyup="filterTools()">
+  </div>
+
+  <div class="container">
+    
+    <section class="category-section">
+      <h2 class="category-title">✍️ Writing & Research</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>ChatGPT</h3>
+          <p>A highly versatile conversational AI model capable of drafting, editing, and brainstorming content across any subject.</p>
+          <a href="https://chatgpt.com" target="_blank">Visit ChatGPT</a>
+        </div>
+        <div class="card">
+          <h3>Claude</h3>
+          <p>An advanced AI assistant particularly strong in handling long documents, nuanced writing, and reasoning tasks.</p>
+          <a href="https://claude.ai" target="_blank">Visit Claude</a>
+        </div>
+        <div class="card">
+          <h3>Perplexity AI</h3>
+          <p>An AI-powered conversational search engine perfect for deeply researching complex topics with real-time cited sources.</p>
+          <a href="https://www.perplexity.ai" target="_blank">Visit Perplexity</a>
+        </div>
+        <div class="card">
+          <h3>Grammarly</h3>
+          <p>An intelligent writing assistant that reviews spelling, grammar, punctuation, and clarity to polish your text.</p>
+          <a href="https://www.grammarly.com" target="_blank">Visit Grammarly</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="category-section">
+      <h2 class="category-title">💻 Coding & Computer Science</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Cursor</h3>
+          <p>An AI-first code editor designed to help developers build software faster with deep contextual understanding of codebases.</p>
+          <a href="https://cursor.sh" target="_blank">Visit Cursor</a>
+        </div>
+        <div class="card">
+          <h3>Replit AI</h3>
+          <p>An in-browser IDE with AI assistance, perfect for learning languages like Python or C without setting up a local environment.</p>
+          <a href="https://replit.com" target="_blank">Visit Replit</a>
+        </div>
+        <div class="card">
+          <h3>Blackbox AI</h3>
+          <p>An AI coding assistant explicitly designed to answer complex programming questions and explain machine code or compiler logic.</p>
+          <a href="https://www.blackbox.ai" target="_blank">Visit Blackbox</a>
+        </div>
+        <div class="card">
+          <h3>GitHub Copilot</h3>
+          <p>An AI pair programmer that seamlessly offers auto-complete style suggestions directly in your IDE.</p>
+          <a href="https://github.com/features/copilot" target="_blank">Visit Copilot</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="category-section">
+      <h2 class="category-title">🚀 Career & Productivity</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Kickresume</h3>
+          <p>An AI-powered resume builder that helps you write bullet points, optimize formatting, and tailor your CV to specific job descriptions.</p>
+          <a href="https://www.kickresume.com" target="_blank">Visit Kickresume</a>
+        </div>
+        <div class="card">
+          <h3>Google Interview Warmup</h3>
+          <p>A tool that lets you practice answering interview questions out loud and uses AI to analyze your answers for clarity and key talking points.</p>
+          <a href="https://grow.google/certificates/interview-warmup/" target="_blank">Visit Interview Warmup</a>
+        </div>
+        <div class="card">
+          <h3>Teal AI</h3>
+          <p>An AI career growth platform that tracks your job search pipeline and helps extract keywords from job postings for your resume.</p>
+          <a href="https://www.tealhq.com" target="_blank">Visit Teal</a>
+        </div>
+        <div class="card">
+          <h3>Granola</h3>
+          <p>An intelligent meeting note-taker that captures context and actionable items without requiring a bot on the call.</p>
+          <a href="https://granola.so" target="_blank">Visit Granola</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="category-section">
+      <h2 class="category-title">🎨 Design, Video & Audio</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Midjourney</h3>
+          <p>An independent research lab that produces incredibly high-quality, artistic image generation from natural language descriptions.</p>
+          <a href="https://www.midjourney.com" target="_blank">Visit Midjourney</a>
+        </div>
+        <div class="card">
+          <h3>Canva Magic Studio</h3>
+          <p>A suite of AI-powered design tools built directly into Canva to easily generate images, presentations, and social graphics.</p>
+          <a href="https://www.canva.com/magic/" target="_blank">Visit Canva</a>
+        </div>
+        <div class="card">
+          <h3>ElevenLabs</h3>
+          <p>The industry leader in AI voice generation, allowing you to create highly realistic text-to-speech audio in multiple languages and styles.</p>
+          <a href="https://elevenlabs.io" target="_blank">Visit ElevenLabs</a>
+        </div>
+        <div class="card">
+          <h3>Runway Gen-3 Alpha</h3>
+          <p>A powerful multimodal AI tool that can generate high-fidelity videos from text prompts or static reference images.</p>
+          <a href="https://runwayml.com" target="_blank">Visit Runway</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    function filterTools() {
+      // Get the search query
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const sections = document.querySelectorAll('.category-section');
+
+      sections.forEach(section => {
+        let hasVisibleCard = false;
+        const cards = section.querySelectorAll('.card');
+        
+        cards.forEach(card => {
+          // Check the title and description of each card
+          const title = card.querySelector('h3').innerText.toLowerCase();
+          const desc = card.querySelector('p').innerText.toLowerCase();
+          
+          if (title.includes(query) || desc.includes(query)) {
+            card.classList.remove('hidden');
+            hasVisibleCard = true; // Keep track if at least one card is shown
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        // Hide the entire category section if no cards match the search
+        if (hasVisibleCard) {
+          section.classList.remove('hidden');
+        } else {
+          section.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+
+</body>
+</html> 
